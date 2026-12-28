@@ -8,20 +8,5 @@
  ],
  "conventions": 286,
  "changees": [],
- "suspects": [
-  {
-   "idcc": "86",
-   "nom": "Entreprises de la publicité et assimilées",
-   "raison": "salaires en baisse de 23 %",
-   "empreinte": "1wk7zav",
-   "depuis": "2026-12-28"
-  },
-  {
-   "idcc": "675",
-   "nom": "Maisons à succursales de vente au détail d'habillement",
-   "raison": "salaires en baisse de 16 %",
-   "empreinte": "1487z10",
-   "depuis": "2026-12-28"
-  }
- ]
+ "suspects": []
 }
