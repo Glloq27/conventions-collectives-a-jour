@@ -1352,7 +1352,7 @@ function extraireArticles$1(textes, MAX = MAX_EMBARQUE) {
 			pris.push(...fort.length ? fort.slice(0, 3) : c.slice(0, 1));
 		}
 		if (!pris.length) continue;
-		const ici = pris.some((x) => x.enTete) ? pris.filter((x) => x.enTete).slice(0, 4) : pris.slice(0, 1), part = Math.floor(MAX / ici.length);
+		const ici = pris.some((x) => x.enTete) ? pris.filter((x) => x.enTete).slice(0, 4) : pris.slice(0, 1), part = Math.floor((s.index === 901 ? 3 * MAX : MAX) / ici.length);
 		const md = ici.map((x) => {
 			const depuis = x.txt.length > part ? x.txt.split("\n").slice(x.depuis).join("\n") : x.txt;
 			return `## ${[
@@ -1395,7 +1395,9 @@ const OPENFISCA = "https://raw.githubusercontent.com/openfisca/openfisca-france/
 const PAQUETS = {
 	legi: "@socialgouv/legi-data",
 	kali: "@socialgouv/kali-data",
-	cdtn: "@socialgouv/contributions-data"
+	cdtn: "@socialgouv/contributions-data",
+	/** Règles des simulateurs du ministère */
+	modeles: "@socialgouv/modeles-social"
 };
 const obtenir = async (url) => {
 	const r = await fetch(url, {
