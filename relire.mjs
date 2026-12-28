@@ -2014,6 +2014,79 @@ const REGLES = {
 			return L.length === 3 ? tous(L.flat()) : void 0;
 		}
 	},
+	gardeRegistre: {
+		nom: "Conservation du registre du personnel après le départ",
+		art: "R1221-26",
+		unite: "ans",
+		min: 1,
+		max: 50,
+		lire: (t) => lu(t, `pendant ${A}`)
+	},
+	gardeAccidents: {
+		nom: "Conservation des déclarations d’accident",
+		art: "D4711-3",
+		unite: "ans",
+		min: 1,
+		max: 50,
+		lire: (t) => lu(t, `des ${NB} dernieres annees`)
+	},
+	gardePaie: {
+		nom: "Prescription d’une demande de salaire",
+		art: "L3245-1",
+		unite: "ans",
+		min: 1,
+		max: 30,
+		lire: (t) => lu(t, `se prescrit par ${A}`)
+	},
+	interimMax: {
+		nom: "Mission d’intérim : durée maximale, cas courts, cas longs, apprentissage",
+		art: "L1251-12-1",
+		unite: "mois",
+		min: 3,
+		max: 72,
+		lire: (t) => tous([
+			lu(t, `ne peut exceder ${M}`),
+			lu(t, `reduite a ${M}`),
+			lu(t, `egalement de ${M}`),
+			lu(t, `portee a ${M}`)
+		])
+	},
+	interimRenouvellements: {
+		nom: "Renouvellements d’une mission d’intérim",
+		art: "L1251-35-1",
+		unite: "fois",
+		min: 1,
+		max: 10,
+		lire: (t) => lu(t, `renouvelable ${NB} fois`)
+	},
+	interimCarence: {
+		nom: "Carence entre deux missions : seuil en jours, part au-dessus, part en dessous",
+		art: "L1251-36-1",
+		unite: "",
+		min: .05,
+		max: 90,
+		lire: (t) => {
+			const P = {
+				moitie: .5,
+				tiers: 1 / 3,
+				quart: .25,
+				cinquieme: .2
+			}, L = [...t.matchAll(/(?:au|a la) (moitie|tiers|quart|cinquieme) de la duree/g)].map((m) => P[m[1]]);
+			return tous([
+				lu(t, `est de ${J} ou plus`),
+				L[0],
+				L[1]
+			]);
+		}
+	},
+	finMission: {
+		nom: "Indemnité de fin de mission",
+		art: "L1251-32",
+		unite: "%",
+		min: 1,
+		max: 30,
+		lire: (t) => lu(t, `egale a ${NB} ?%`)
+	},
 	forfait: {
 		nom: "Forfait jours annuel",
 		art: "L3121-64",
@@ -2158,6 +2231,22 @@ const REPLI = {
 		750,
 		600
 	],
+	gardeRegistre: 5,
+	gardeAccidents: 5,
+	gardePaie: 3,
+	interimMax: [
+		18,
+		9,
+		24,
+		36
+	],
+	interimRenouvellements: 2,
+	interimCarence: [
+		14,
+		1 / 3,
+		.5
+	],
+	finMission: 10,
 	forfait: 218,
 	partiel: 24,
 	contributionRc: 40,
@@ -3402,6 +3491,7 @@ const ARTICLES_SUIVIS = {
 	"L1332-1": "Information écrite des griefs",
 	"L1332-2": "Délais de notification de la sanction",
 	"L1332-4": "Prescription des faits (2 mois)",
+	"L3245-1": "Prescription d’une demande de salaire",
 	"L1332-5": "Oubli des sanctions de plus de 3 ans",
 	"R1332-1": "Convocation disciplinaire",
 	"R1332-2": "Notification de la sanction",
@@ -3461,7 +3551,7 @@ const ARTICLES_SUIVIS = {
 	"D4163-2": "Seuils du compte professionnel de prévention",
 	"D4163-5": "Appréciation des seuils, nuits en équipes alternantes",
 	"D4711-1": "Affichages obligatoires",
-	"D4711-3": "Conservation des rapports de vérification",
+	"D4711-3": "Conservation des rapports de vérification et des déclarations d’accident",
 	"D8222-5": "Vérifications des sous-traitants",
 	"D8254-2": "Salariés étrangers des sous-traitants",
 	"L1153-5": "Prévention du harcèlement sexuel",
@@ -3486,6 +3576,17 @@ const ARTICLES_SUIVIS = {
 	"R4228-20": "Alcool sur le lieu de travail",
 	"R4228-21": "Ivresse sur le lieu de travail",
 	"L1251-26": "Rupture du contrat de mission",
+	"L1251-11": "Mission d’intérim sans terme précis",
+	"L1251-5": "Interdiction de pourvoir durablement un emploi permanent",
+	"L1251-6": "Cas de recours à l’intérim",
+	"L1251-12-1": "Durée maximale d’une mission d’intérim",
+	"L1251-35-1": "Renouvellement d’une mission d’intérim",
+	"L1251-36-1": "Calcul de la carence entre deux missions",
+	"L1251-37-1": "Missions sans délai de carence",
+	"L1251-32": "Indemnité de fin de mission",
+	"L1251-40": "Requalification d’une mission en CDI",
+	"R1221-26": "Conservation du registre du personnel",
+	"L1471-1": "Prescription des actions sur le contrat de travail",
 	"L2242-8": "Pénalité sans accord d’égalité professionnelle",
 	"L2262-5": "Information sur la convention applicable",
 	"L2312-22": "Consultations annuelles du CSE",
@@ -3888,6 +3989,7 @@ console.log(catalogue.length, "conventions,", actives.length, "en vigueur ;", ac
 const serieS = await lireSmic(), serieP = await seriePmss().then((x) => x.length ? x : droitAvant?.pmss ?? [], () => droitAvant?.pmss ?? []), smic = serieS.filter((x) => x.date <= jour).at(-1), pmss = serieP.filter((x) => x.date <= jour).at(-1);
 writeFileSync(new URL("droit.json", dossier), JSON.stringify({
 	verifieLe: jour,
+	suivis: [...nums],
 	articles,
 	smic: serieS.slice(-4),
 	pmss: serieP.slice(-4)

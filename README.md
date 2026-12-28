@@ -5,6 +5,7 @@ Les conventions collectives nationales en vigueur et les articles du Code du tra
 - `maj/1486.json` : une convention par fichier, au nom de son numéro IDCC. Salaires minima, extraits d'articles avec leur lien Légifrance, date du dernier changement.
 - `maj/droit.json` : articles suivis du Code du travail, SMIC et plafond de la sécurité sociale.
 - `maj/corrections.json` : règles de calcul corrigées à la main, quand une réforme ne peut pas être lue automatiquement. Vide en temps normal.
+- `version.json` : version et date du lecteur de ces fichiers.
 - `maj/etat.json` : date de la dernière lecture, conventions qui viennent de changer, lectures écartées parce qu'elles paraissaient anormales.
 - `relire.mjs` : le programme de lecture. Il se lance seul.
 
