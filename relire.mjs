@@ -3425,6 +3425,20 @@ function extraireGrille(json, idcc, jour = (/* @__PURE__ */ new Date()).toISOStr
 // src/data/veilleArticles.ts
 /** Articles du Code du travail dont dépendent les contrôles. Clé : numéro ; valeur : règle concernée dans l'application. */
 const ARTICLES_SUIVIS = {
+	"L5212-1": "Emploi de travailleurs handicapés (20 salariés)",
+	"R4228-23": "Emplacement de repas (moins de 50)",
+	"L2142-8": "Local syndical (200 salariés)",
+	"L4631-1": "Service social du travail (250 salariés)",
+	"L1142-11": "Représentation des femmes parmi les dirigeants (1 000)",
+	"D4622-14": "Adhésion au service de santé au travail",
+	"L3243-2": "Remise du bulletin de paie",
+	"D3141-6": "Ordre des départs en congé",
+	"L3171-1": "Affichage des horaires",
+	"L2312-2": "Pouvoirs du CSE au passage à 50 salariés",
+	"L2312-34": "Passage à 300 salariés",
+	"L2314-9": "Procès-verbal de carence",
+	"L3322-1": "Départ de l’obligation de participation",
+	"L1111-2": "Calcul de l’effectif",
 	"R4323-55": "Formation des conducteurs d’engins",
 	"R4544-11": "Travaux sous tension",
 	"R4323-69": "Formation au montage d’échafaudages",
