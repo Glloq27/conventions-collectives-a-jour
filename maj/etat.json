@@ -1,21 +1,12 @@
 {
- "verifieLe": "2026-12-29",
- "base": "2026-12-28",
+ "verifieLe": "2026-12-30",
+ "base": "2026-12-29",
  "source": "DILA, https://echanges.dila.gouv.fr/OPENDATA/KALI/",
  "fichiers": [
   "Freemium_kali_global_20261108-140000.tar.gz",
-  "KALI_20261228-223934.tar.gz"
+  "KALI_20261229-221310.tar.gz"
  ],
  "conventions": 286,
- "changees": [
-  {
-   "idcc": "3254",
-   "nom": "Boucherie, charcuterie, traiteur, poissonnerie"
-  },
-  {
-   "idcc": "1486",
-   "nom": "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils"
-  }
- ],
+ "changees": [],
  "suspects": []
 }
