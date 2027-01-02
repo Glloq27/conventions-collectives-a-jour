@@ -1,5 +1,5 @@
 {
- "verifieLe": "2027-01-01",
+ "verifieLe": "2027-01-02",
  "base": "2026-12-31",
  "source": "DILA, https://echanges.dila.gouv.fr/OPENDATA/KALI/",
  "fichiers": [
@@ -7,44 +7,7 @@
   "KALI_20261231-234256.tar.gz"
  ],
  "conventions": 286,
- "changees": [
-  {
-   "idcc": "1261",
-   "nom": "Acteurs du lien social et familial (centres sociaux et socioculturels, associations d'accueil de jeunes enfants, associations de développement social local)"
-  },
-  {
-   "idcc": "1518",
-   "nom": "Animation"
-  },
-  {
-   "idcc": "2609",
-   "nom": "Bâtiment ETAM"
-  },
-  {
-   "idcc": "1596",
-   "nom": "Bâtiment Ouvriers (Entreprises occupant jusqu'à 10 salariés)"
-  },
-  {
-   "idcc": "1597",
-   "nom": "Bâtiment Ouvriers (Entreprises occupant plus de 10 salariés)"
-  },
-  {
-   "idcc": "3219",
-   "nom": "Branche des salariés en portage salarial"
-  },
-  {
-   "idcc": "2691",
-   "nom": "Enseignement privé indépendant"
-  },
-  {
-   "idcc": "2332",
-   "nom": "Entreprises d'architecture"
-  },
-  {
-   "idcc": "1527",
-   "nom": "Immobilier : administrateurs de biens, sociétés immobilières, agents immobiliers"
-  }
- ],
+ "changees": [],
  "suspects": [
   {
    "idcc": "2332",
